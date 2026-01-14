@@ -1,0 +1,29 @@
+[gd_scene load_steps=4 format=3 uid="uid://c12hs4hx6hop2"]
+
+[ext_resource type="Script" uid="uid://ddou1txrun1jl" path="res://Player/player.gd" id="1_4ntmi"]
+[ext_resource type="Texture2D" uid="uid://dfj7brw3n1k1u" path="res://chodzenie 4.png" id="2_4ntmi"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4ntmi"]
+
+[node name="Player" type="CharacterBody2D" groups=["Player"]]
+motion_mode = 1
+script = ExtResource("1_4ntmi")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(4.76837e-07, -4.76837e-07)
+scale = Vector2(0.0810545, 0.063412)
+texture = ExtResource("2_4ntmi")
+flip_h = true
+hframes = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(5.96046e-08, -1.19209e-07)
+scale = Vector2(0.776, 0.75)
+shape = SubResource("CapsuleShape2D_4ntmi")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="walkTimer" type="Timer" parent="."]
+unique_name_in_owner = true
+wait_time = 0.2
+one_shot = true
